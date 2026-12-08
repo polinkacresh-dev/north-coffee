@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORTH — пространство кофе</title>
+  <style>
+    :root {
+      --dark: #202a25;
+      --cream: #f5f1e8;
+      --orange: #d9784e;
+      --muted: #777b70;
+      --green: #697d65;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--dark); background: var(--cream); font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .header {
+      position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
+      justify-content: space-between; gap: 25px; padding: 18px 7vw;
+      background: rgba(245,241,232,.94); backdrop-filter: blur(12px); border-bottom: 1px solid #e6dfd2;
+    }
+    .logo { font-size: 25px; font-weight: 900; letter-spacing: 5px; }
+    .logo span { color: var(--orange); }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; }
+    nav a:hover { color: var(--orange); }
+    .hero {
+      min-height: 650px; padding: 90px 9vw; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 50px; align-items: center; overflow: hidden; background: #e8e1d4;
+    }
+    .eyebrow { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: 3px; }
+    h1 { margin: 18px 0; max-width: 650px; font-family: Georgia, serif; font-size: clamp(48px, 7vw, 88px); line-height: .98; font-weight: 500; letter-spacing: -3px; }
+    .hero p, .intro p { color: var(--muted); line-height: 1.8; max-width: 470px; }
+    .btn { display: inline-block; margin-top: 20px; padding: 15px 25px; background: var(--orange); color: white; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; transition: .2s; }
+    .btn:hover { background: var(--dark); transform: translateY(-2px); }
+    .hero-art { min-height: 430px; position: relative; border-radius: 48% 48% 8px 8px; background: #a9ad91; overflow: hidden; }
+    .hero-art::before { content: ""; position: absolute; width: 270px; height: 270px; left: 50%; top: 45px; transform: translateX(-50%); border-radius: 50%; background: #e7b77e; }
+    .cup { position: absolute; width: 210px; height: 160px; left: 50%; top: 155px; transform: translateX(-50%); background: #f5eee1; border-radius: 18px 18px 65px 65px; box-shadow: 18px 25px 0 rgba(32,42,37,.15); }
+    .cup::before { content: ""; position: absolute; width: 70px; height: 75px; right: -54px; top: 20px; border: 17px solid #f5eee1; border-left: 0; border-radius: 0 50% 50% 0; }
+    .cup::after { content: "N"; position: absolute; inset: 30px 0 auto; text-align: center; font: bold 65px Georgia,serif; color: var(--orange); }
+    .steam { position: absolute; top: 85px; left: 43%; width: 20px; height: 65px; border-left: 3px solid rgba(255,255,255,.8); border-radius: 50%; transform: rotate(12deg); }
+    .section { padding: 105px 9vw; }
+    .section-head { max-width: 650px; margin: 0 auto 55px; text-align: center; }
+    h2 { margin: 12px 0; font: 500 clamp(35px, 5vw, 58px)/1.08 Georgia,serif; }
+    .section-head p { color: var(--muted); line-height: 1.7; }
+    .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 75px; align-items: center; }
+    .about-art { min-height: 400px; background: #c4a58a; position: relative; overflow: hidden; }
+    .about-art::before { content: ""; position: absolute; width: 240px; height: 340px; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-12deg); border-radius: 48% 48% 15px 15px; background: #697d65; }
+    .about-art::after { content: ""; position: absolute; width: 90px; height: 90px; border-radius: 50%; background: #e7b77e; top: 50px; right: 45px; }
+    .about-copy p { color: var(--muted); line-height: 1.9; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; margin-top: 35px; }
+    .stat strong { display: block; font: 38px Georgia,serif; color: var(--orange); }
+    .stat span { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+    .menu { background: #e9e3d8; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .menu-card { padding: 30px; background: var(--cream); border: 1px solid #e0d8ca; }
+    .menu-card .icon { font-size: 32px; }
+    .menu-card h3 { margin: 20px 0 8px; font: 24px Georgia,serif; }
+    .menu-card p { color: var(--muted); font-size: 14px; line-height: 1.7; min-height: 48px; }
+    .price { color: var(--orange); font-weight: 800; }
+    .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .feature-art { min-height: 430px; position: relative; background: #d4b28f; overflow: hidden; }
+    .feature-art::before { content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%; background: #697d65; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+    .feature-art::after { content: ""; position: absolute; width: 150px; height: 230px; background: #f5f1e8; border-radius: 12px 12px 55px 55px; left: 50%; top: 50%; transform: translate(-50%,-35%) rotate(9deg); box-shadow: 15px 15px 0 rgba(32,42,37,.15); }
+    .feature-copy p { color: var(--muted); line-height: 1.9; }
+    .quote { background: var(--dark); color: var(--cream); text-align: center; }
+    .quote blockquote { max-width: 850px; margin: 25px auto; font: 34px/1.35 Georgia,serif; }
+    .quote .author { color: #c4b8a5; font-size: 12px; letter-spacing: 2px; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .contact p { color: var(--muted); line-height: 1.8; }
+    .contact-info { padding: 30px; background: #e9e3d8; }
+    .contact-info div { margin: 12px 0; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 28px 9vw; background: #18211c; color: #c5c6bb; font-size: 11px; letter-spacing: 1px; }
+    @media (max-width: 850px) {
+      .header { align-items: flex-start; flex-direction: column; }
+      .hero, .about, .feature, .contact { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; }
+      .hero-art { min-height: 350px; }
+      .menu-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 540px) {
+      .header { padding: 16px 22px; }
+      nav { gap: 12px 15px; font-size: 9px; }
+      .hero, .section { padding: 65px 22px; }
+      h1 { letter-spacing: -1.5px; }
+      .hero-art { min-height: 290px; }
+      .cup { transform: translateX(-50%) scale(.8); }
+      .menu-grid { grid-template-columns: 1fr; }
+      .stats { gap: 8px; }
+      .stat strong { font-size: 30px; }
+      .quote blockquote { font-size: 25px; }
+      footer { flex-direction: column; padding: 25px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home">N<span>O</span>RTH</a>
+    <nav>
+      <a href="#about">О НАС</a><a href="#menu">МЕНЮ</a><a href="#special">НАШ КОФЕ</a><a href="#reviews">ОТЗЫВЫ</a><a href="#contact">КОНТАКТЫ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">КОФЕ • ЛЮДИ • ВДОХНОВЕНИЕ</div>
+        <h1>Место, где начинается твой день.</h1>
+        <p>Спокойное пространство для любимого кофе, тёплых встреч и маленьких пауз в большом городе.</p>
+        <a class="btn" href="#menu">ПОСМОТРЕТЬ МЕНЮ</a>
+      </div>
+      <div class="hero-art"><div class="steam"></div><div class="cup"></div></div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-art"></div>
+      <div class="about-copy">
+        <div class="eyebrow">НАША ИСТОРИЯ</div>
+        <h2>Больше, чем просто чашка кофе</h2>
+        <p>NORTH — небольшая городская кофейня, созданная для тех, кто ценит вкус, уют и внимание к деталям. Мы выбираем качественные зёрна, готовим напитки с заботой и верим, что хорошие моменты складываются из простых вещей.</p>
+        <div class="stats">
+          <div class="stat"><strong>5+</strong><span>ЛЕТ ВМЕСТЕ</span></div>
+          <div class="stat"><strong>12</strong><span>ВИДОВ КОФЕ</span></div>
+          <div class="stat"><strong>100%</strong><span>ЗАБОТЫ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu" id="menu">
+      <div class="section-head">
+        <div class="eyebrow">ВЫБЕРИ СВОЙ ВКУС</div>
+        <h2>Любимые напитки</h2>
+        <p>Классика и авторские сочетания — приготовленные именно так, как ты любишь.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card"><div class="icon">☕</div><h3>Эспрессо</h3><p>Насыщенный вкус и выразительный аромат.</p><div class="price">от 150 ₽</div></article>
+        <article class="menu-card"><div class="icon">🥛</div><h3>Капучино</h3><p>Эспрессо, молоко и нежная молочная пена.</p><div class="price">от 220 ₽</div></article>
+        <article class="menu-card"><div class="icon">🍯</div><h3>Раф</h3><p>Мягкий сливочный напиток с ванильными нотами.</p><div class="price">от 260 ₽</div></article>
+        <article class="menu-card"><div class="icon">🧊</div><h3>Айс-латте</h3><p>Освежающий кофе с молоком и льдом.</p><div class="price">от 250 ₽</div></article>
+        <article class="menu-card"><div class="icon">🍵</div><h3>Матча</h3><p>Японский зелёный чай с мягким вкусом.</p><div class="price">от 280 ₽</div></article>
+        <article class="menu-card"><div class="icon">🥐</div><h3>Круассан</h3><p>Хрустящая выпечка к любимому напитку.</p><div class="price">от 170 ₽</div></article>
+      </div>
+    </section>
+
+    <section class="section feature" id="special">
+      <div class="feature-copy">
+        <div class="eyebrow">ОТБОРНЫЕ ЗЁРНА</div>
+        <h2>Вкус, который хочется запомнить</h2>
+        <p>Мы внимательно относимся к каждому этапу: выбираем зёрна у проверенных обжарщиков, следим за качеством воды и настраиваем помол для каждой чашки.</p>
+        <p>Наша цель — не удивить сложностью, а подарить напиток, к которому захочется вернуться.</p>
+        <a class="btn" href="#contact">НАЙТИ НАС</a>
+      </div>
+      <div class="feature-art"></div>
+    </section>
+
+    <section class="section quote" id="reviews">
+      <div class="eyebrow">ТЁПЛЫЕ СЛОВА</div>
+      <blockquote>«Любимое место, чтобы начать утро без спешки. Очень вкусный кофе и невероятно уютная атмосфера».</blockquote>
+      <div class="author">АННА • ГОСТЬ NORTH</div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div>
+        <div class="eyebrow">БУДЕМ РАДЫ ВСТРЕЧЕ</div>
+        <h2>Заглядывай на чашечку кофе</h2>
+        <p>Приходи поработать, встретиться с друзьями или просто немного выдохнуть. Для нас всегда найдётся место за столиком.</p>
+        <a class="btn" href="mailto:hello@north-coffee.example">НАПИСАТЬ НАМ</a>
+      </div>
+      <div class="contact-info">
+        <div><strong>АДРЕС</strong><br>ул. Центральная, 12</div>
+        <div><strong>ВРЕМЯ РАБОТЫ</strong><br>Каждый день: 08:00 — 21:00</div>
+        <div><strong>ТЕЛЕФОН</strong><br>+7 (900) 000-00-00</div>
+        <div><strong>ПОЧТА</strong><br>hello@north-coffee.example</div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 NORTH COFFEE</span><span>СОЗДАНО С ЛЮБОВЬЮ К КОФЕ</span></footer>
+</body>
+</html>
